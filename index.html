@@ -94,10 +94,27 @@
       <button id="pause-button" class="hud-icon-button pause-button" aria-label="Pause">
         <span class="pause-bars" aria-hidden="true"></span>
       </button>
-      <!-- Compass Ribbon -->
-      <div class="compass-container">
-        <div class="compass-ribbon">
-          <!-- Populated by JS -->
+
+      <!-- View Toggle (top-left on mobile) -->
+      <button id="view-toggle" class="hud-icon-button camera-toggle" aria-label="Switch to first-person view">
+        <span class="camera-mode-icon fpv-icon" aria-hidden="true"></span>
+        <span class="camera-mode-label">FPV</span>
+      </button>
+
+      <!-- Top HUD: Compass + Composure -->
+      <div class="top-hud">
+        <!-- Compass Ribbon -->
+        <div class="compass-container">
+          <div class="compass-ribbon">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <!-- Composure Bar -->
+        <div class="composure-container">
+          <div class="composure-label">COMPOSURE <span id="composure-val">100</span>%</div>
+          <div class="composure-bar">
+            <div id="composure-fill"></div>
+          </div>
         </div>
       </div>
       
@@ -106,19 +123,8 @@
         <p>HOLD E: SKETCH</p>
       </div>
       
-      <!-- Composure Bar & Journal -->
+      <!-- Bottom HUD -->
       <div class="bottom-hud">
-        <button id="view-toggle" class="hud-icon-button camera-toggle" aria-label="Switch to first-person view">
-          <span class="camera-mode-icon fpv-icon" aria-hidden="true"></span>
-          <span class="camera-mode-label">FPV</span>
-        </button>
-        <div class="composure-container">
-          <div class="composure-label">COMPOSURE <span id="composure-val">100</span>%</div>
-          <div class="composure-bar">
-            <div id="composure-fill"></div>
-          </div>
-        </div>
-        
         <div class="journal-icon">
           <span id="ink-count">0</span>/4 INKED
         </div>

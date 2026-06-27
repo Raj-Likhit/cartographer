@@ -623,10 +623,20 @@ body.reduced-motion .drift-piece {
 }
 
 /* --- HUD --- */
+
+/* ── Top HUD: compass + composure ──────────────────────── */
+.top-hud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
 .compass-container {
   width: 280px;
   height: 30px;
-  margin: 20px auto;
+  margin: 20px auto 0;
   overflow: hidden;
   border-bottom: 2px solid var(--color-fog);
   position: relative;
@@ -641,16 +651,55 @@ body.reduced-motion .drift-piece {
   font-weight: bold;
 }
 
+.composure-container {
+  width: 280px;
+}
+
+.composure-label {
+  color: var(--color-safe);
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 0.78rem;
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(4, 6, 9, 0.6);
+}
+
+.composure-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--color-safe);
+}
+
+#composure-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--color-safe);
+  transition: width 0.1s linear, background-color 0.3s;
+}
+
+/* ── Camera toggle ─────────────────────────────────────── */
+.camera-toggle {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 24;
+  width: 74px;
+  grid-template-columns: auto auto;
+  gap: 6px;
+  padding: 0 8px;
+}
+
+/* ── Bottom HUD ────────────────────────────────────────── */
 .bottom-hud {
   margin-top: auto;
   padding: 30px;
-  display: grid;
-  grid-template-columns: 82px minmax(220px, 300px) auto;
-  justify-content: space-between;
+  display: flex;
+  justify-content: flex-end;
   align-items: flex-end;
-  gap: 18px;
 }
 
+/* ── Shared icon button base ───────────────────────────── */
 .hud-icon-button {
   width: 62px;
   height: 44px;
@@ -701,13 +750,6 @@ body.reduced-motion .drift-piece {
 
 .pause-bars::after {
   right: 1px;
-}
-
-.camera-toggle {
-  width: 74px;
-  grid-template-columns: auto auto;
-  gap: 6px;
-  padding: 0 8px;
 }
 
 .camera-mode-label {
@@ -768,6 +810,30 @@ body.reduced-motion .drift-piece {
   box-shadow: inset 0 0 0 2px rgba(243, 232, 193, 0.12);
 }
 
+#sketch-prompt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-parchment);
+  background: rgba(0,0,0,0.7);
+  padding: 10px 20px;
+  border: 1px solid var(--color-parchment);
+  font-weight: bold;
+  letter-spacing: 0;
+  animation: sketch-prompt-pulse 1.2s ease-in-out infinite;
+}
+
+.journal-icon {
+  color: var(--color-parchment);
+  font-weight: bold;
+  font-size: 1.2rem;
+  background: rgba(0,0,0,0.5);
+  padding: 10px;
+  border: 1px solid var(--color-parchment);
+  pointer-events: none;
+}
+
 #pause-menu {
   z-index: 60;
   justify-content: center;
@@ -822,53 +888,6 @@ body.reduced-motion .drift-piece {
   transform: translate(3px, 3px);
 }
 
-.composure-container {
-  width: 300px;
-}
-
-.composure-label {
-  color: var(--color-safe);
-  margin-bottom: 5px;
-  font-weight: bold;
-}
-
-.composure-bar {
-  width: 100%;
-  height: 8px;
-  background: rgba(0,0,0,0.5);
-  border: 1px solid var(--color-safe);
-}
-
-#composure-fill {
-  width: 100%;
-  height: 100%;
-  background: var(--color-safe);
-  transition: width 0.1s linear, background-color 0.3s;
-}
-
-#sketch-prompt {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: var(--color-parchment);
-  background: rgba(0,0,0,0.7);
-  padding: 10px 20px;
-  border: 1px solid var(--color-parchment);
-  font-weight: bold;
-  letter-spacing: 0;
-  animation: sketch-prompt-pulse 1.2s ease-in-out infinite;
-}
-
-.journal-icon {
-  color: var(--color-parchment);
-  font-weight: bold;
-  font-size: 1.2rem;
-  background: rgba(0,0,0,0.5);
-  padding: 10px;
-  border: 1px solid var(--color-parchment);
-  pointer-events: none;
-}
 
 /* --- Touch Controls --- */
 #touch-controls {
@@ -921,8 +940,8 @@ body.reduced-motion .drift-piece {
   grid-template-columns: repeat(3, 58px);
   grid-template-rows: repeat(3, 58px);
   grid-template-areas:
-    ". jump map"
-    "crouch sketch ."
+    "map . jump"
+    "crouch . sketch"
     ". sprint .";
   gap: 8px;
   align-items: center;
@@ -1229,19 +1248,14 @@ body.reduced-motion .drift-piece {
     padding: 0.75rem 1.65rem 0.85rem;
   }
 
-  .bottom-hud {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 218px);
-    padding: 0 14px;
-    gap: 10px;
-    grid-template-columns: 54px minmax(0, 1fr) auto;
-    align-items: center;
+  .top-hud {
+    width: 100%;
+    padding: 0 80px; /* leave space for top-left/right buttons */
   }
 
   .composure-container {
     width: 100%;
+    max-width: 240px;
   }
 
   .composure-label {
@@ -1267,6 +1281,9 @@ body.reduced-motion .drift-piece {
   }
 
   .camera-toggle {
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    left: 14px;
+    bottom: auto;
     width: 62px;
     gap: 4px;
     padding: 0 6px;
@@ -1293,8 +1310,9 @@ body.reduced-motion .drift-piece {
 
   .journal-icon {
     position: fixed;
-    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
     left: 14px;
+    top: auto;
     z-index: 24;
     max-width: 72px;
     padding: 8px 7px;
