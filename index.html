@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <title>Cartographer of the Outer Breach</title>
+  </head>
+  <body>
+    <!-- 3D Canvas Container -->
+    <div id="game-container"></div>
+    
+    <!-- Title Screen Overlay -->
+    <div id="title-screen" class="overlay active">
+      <button id="btn-settings" class="title-icon-button title-settings-button" aria-label="Settings">☰</button>
+      <div class="title-world" aria-hidden="true">
+        <div class="floating-island">
+          <span class="island-shadow"></span>
+          <span class="cliff cliff-left"></span>
+          <span class="cliff cliff-right"></span>
+          <span class="mini-wall wall-a"></span>
+          <span class="mini-wall wall-b"></span>
+          <span class="mini-house house-a"></span>
+          <span class="mini-house house-b"></span>
+          <span class="mini-house house-c"></span>
+          <span class="mini-tree tree-a"></span>
+          <span class="mini-tree tree-b"></span>
+          <span class="mini-tree tree-c"></span>
+          <span class="mini-tree tree-d"></span>
+          <span class="mini-lantern"></span>
+        </div>
+        <span class="drift-piece piece-a"></span>
+        <span class="drift-piece piece-b"></span>
+        <span class="drift-piece piece-c"></span>
+        <span class="drift-piece piece-d"></span>
+        <span class="drift-piece piece-e"></span>
+        <span class="drift-piece piece-f"></span>
+      </div>
+      <div class="title-content">
+        <h1>CARTOGRAPHER</h1>
+        <p class="subtitle">of the</p>
+        <h2>OUTER BREACH</h2>
+        <p class="title-briefing">
+          The Archivist has sent you beyond the Bloom Lanterns to recover four impossible landmarks before the fog edits them out of memory. Sketch what should not exist, return alive, and ink the proof before your own map starts lying.
+        </p>
+        <div class="title-actions">
+          <button id="btn-enter">ENTER THE FOG</button>
+          <button id="btn-how-to" class="title-icon-button" aria-label="How to play">?</button>
+        </div>
+      </div>
+
+      <div id="how-to-panel" class="title-panel hidden">
+        <button class="panel-close" data-close-panel="how-to-panel">CLOSE</button>
+        <h3>How To Play</h3>
+        <ul>
+          <li>Arrow keys move your cartographer through the fog.</li>
+          <li>WASD moves the camera view. Ctrl sprints. Shift crouches. Space jumps.</li>
+          <li>On mobile, use the left thumb zone to move and the right action pad for sprint, crouch, jump, sketch, and ledger.</li>
+          <li>Use the bottom-left camera icon to swap FPV and TPV.</li>
+          <li>Find impossible landmarks, then hold E nearby to sketch them.</li>
+          <li>Carry each sketch back to Outpost Zero to ink it permanently.</li>
+          <li>Bloom Lanterns restore composure. Low composure makes the world unreliable.</li>
+          <li>Press M or the mobile ledger button to open the ledger map.</li>
+        </ul>
+      </div>
+
+      <div id="settings-panel" class="title-panel hidden">
+        <button class="panel-close" data-close-panel="settings-panel">CLOSE</button>
+        <h3>Settings</h3>
+        <label class="setting-row">
+          <span>Master Volume</span>
+          <input id="setting-volume" type="range" min="0" max="100" value="80" />
+        </label>
+        <label class="setting-row">
+          <span>Horror Intensity</span>
+          <div class="level-options" id="setting-horror">
+            <button data-horror-level="0">Uneasy</button>
+            <button data-horror-level="1">Haunted</button>
+            <button data-horror-level="2">Fractured</button>
+          </div>
+        </label>
+        <label class="setting-row">
+          <span>Camera Speed</span>
+          <input id="setting-look" type="range" min="60" max="160" value="100" />
+        </label>
+        <label class="setting-toggle">
+          <input id="setting-reduced-motion" type="checkbox" />
+          <span>Reduced motion</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="overlay hidden">
+      <button id="pause-button" class="hud-icon-button pause-button" aria-label="Pause">
+        <span class="pause-bars" aria-hidden="true"></span>
+      </button>
+      <!-- Compass Ribbon -->
+      <div class="compass-container">
+        <div class="compass-ribbon">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+      
+      <!-- Interaction Prompt -->
+      <div id="sketch-prompt" class="hidden">
+        <p>HOLD E: SKETCH</p>
+      </div>
+      
+      <!-- Composure Bar & Journal -->
+      <div class="bottom-hud">
+        <button id="view-toggle" class="hud-icon-button camera-toggle" aria-label="Switch to first-person view">
+          <span class="camera-mode-icon fpv-icon" aria-hidden="true"></span>
+          <span class="camera-mode-label">FPV</span>
+        </button>
+        <div class="composure-container">
+          <div class="composure-label">COMPOSURE <span id="composure-val">100</span>%</div>
+          <div class="composure-bar">
+            <div id="composure-fill"></div>
+          </div>
+        </div>
+        
+        <div class="journal-icon">
+          <span id="ink-count">0</span>/4 INKED
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Menu Overlay -->
+    <div id="pause-menu" class="overlay hidden">
+      <div class="pause-panel">
+        <h3>Paused</h3>
+        <button id="resume-button" class="pause-primary">Resume</button>
+        <div class="pause-settings">
+          <label class="setting-row">
+            <span>Master Volume</span>
+            <input id="pause-setting-volume" type="range" min="0" max="100" value="80" />
+          </label>
+          <label class="setting-row">
+            <span>Horror Intensity</span>
+            <div class="level-options" id="pause-setting-horror">
+              <button data-horror-level="0">Uneasy</button>
+              <button data-horror-level="1">Haunted</button>
+              <button data-horror-level="2">Fractured</button>
+            </div>
+          </label>
+          <label class="setting-row">
+            <span>Camera Speed</span>
+            <input id="pause-setting-look" type="range" min="60" max="160" value="100" />
+          </label>
+          <label class="setting-toggle">
+            <input id="pause-setting-reduced-motion" type="checkbox" />
+            <span>Reduced motion</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Ledger Map Overlay -->
+    <div id="ledger-map" class="overlay hidden">
+      <div class="ledger-content">
+        <button id="ledger-back" class="ledger-back" aria-label="Back to game">Back</button>
+        <div class="map-grid">
+          <!-- 4x4 Grid populated by JS -->
+        </div>
+        <div class="lore-panel">
+          <h3>Archivist's Notes</h3>
+          <p id="lore-text">Loading...</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
